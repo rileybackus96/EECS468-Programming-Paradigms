@@ -1,0 +1,54 @@
+<!--EECS 468 Assignment 4-->
+<!--A DOM node that turns each child into a button that will hide and reveal its value when clicked on-->
+<!--Inputs: Clicking through the tabs-->
+<!--Output: Colored tabs that if clicked in a row will word by word build a sentence-->
+<!--Collaberators: None-->
+<!--Code Sources: ChatGPT with some of the code in the functions, to conceptualize where we are placing the tabs-->
+<!--Riley Backus-->
+<!--Creation Date: 9/27/2025-->
+<!DOCTYPE html>
+    <html>
+        <title>Backus's Go KU! Page</title>
+        <body>
+    <tab-panel>
+    <div data-tabname="Rock">Rock ...</div>
+    <div data-tabname="Chalk">Rock Chalk ...</div>
+    <div data-tabname="Jayhawk">Rock Chalk Jayhawk ...</div>
+    <div data-tabname="Go KU!">Rock Chalk Jayhawk - Go KU!</div>
+    </tab-panel>
+    <script>
+    function asTabs(node) {
+        let tabs = Array.from(node.children);                       //this creates an array with each index being a div from the <tab-panel>
+        let bar = document.createElement("div");                    //This creates a holder for which we will be appendding the created buttons to
+        node.insertBefore(bar,node.firstChild);                     //this puts the bar at the very start of the page before the tab-panel
+        let buttons = tabs.map((tab,i) => {                         //this way of creating buttons to hold each value of every index in tabs with its index value is very simple and clean. Chatgpt was the source for this very convenient line
+                                                                    //But what this does it creates an list of just the button elements
+            let button = document.createElement("button");          //this just creates a new button
+            button.textContent = tab.getAttribute("data-tabname");  //this sets the name of the tab to the data-tabname that was provided
+            button.addEventListener("click",() => selectTab(i));    //we check for a click input, once recieved we run selectTab funcion with the index value that map provides <3
+            bar.appendChild(button);                                //this finally adds it to the button bar
+            return button;                                          //returns each button
+        });
+    
+    function selectTab(index){                                      //this function checks and is responsible for the CSS for the selected and unselected tab
+        tabs.forEach((tab,i) => {                                   //this is the same Chatgpt line that lets me run through each element + given index without a lot of loops 
+            if(i===index){                                          //checks if i from the loop matches with the called index, if so changes to this CSS
+                tab.style.display = "block";                        //this line took me a bit to do, i would make the display none below, but never changed it back, took a bit to figure out how to fix
+                buttons[i].style.backgroundColor = "white";         //this makes the tab white
+                buttons[i].style.color = "red";                     //this makes the selected tab have red text which is what was asked for
+            }else{                                                  //if the indecies dont match:
+                tab.style.display ="none";                          //this blocks all the corresponding print data that is held within each tab
+                buttons[i].style.backgroundColor = "white";         //makes the tab white
+                buttons[i].style.color = "blue";                    //makes the non-selected tab have a blue font color
+            }
+        });
+        }
+        selectTab(0);                                               /*We need to initially set the selected tab to hold a value, if not it will show all the tabs
+                                                                   Without any CSS until we click on a tab which will then select a tab index and then be normal*/ 
+    }                                                            
+
+    asTabs(document.querySelector("tab-panel"));
+    </script>
+    </body>
+    </html>
+</DOCTYPE>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <!--Problem 1-->
+    <canvas></canvas>
+    <script>
+    let cx = document.querySelector("canvas").getContext("2d");
+    cx.beginPath();
+    cx.moveTo(20, 70);
+    cx.quadraticCurveTo(60, 10, 70, 80);
+    cx.stroke();
+    </script>
+
+    <!--Problem 2-->
+    
+    <canvas></canvas>
+    <script>
+    let cx2 = document.querySelector("canvas").getContext("2d");
+    cx2.beginPath();
+    cx2.moveTo(20, 90);
+    cx2.bezierCurveTo(20, 10, 100, 10, 60, 90);
+    cx2.lineTo(100, 10);
+    cx2.lineTo(20, 10);
+    cx2.fill();
+    cx2.closePath();
+    cx2.stroke();
+    </script>
+
+    <!--Problem 3-->
+    <canvas></canvas>
+    <script>
+    let cx3 = document.querySelector("canvas").getContext("2d");
+    cx3.beginPath();
+    cx3.arc(150,50,40,0,Math.PI);
+    cx3.stroke();
+    cx3.beginPath();
+    cx3.arc(130,40,10,0,7);
+    cx3.fill();
+    cx3.closePath();
+    cx3.beginPath();
+    cx3.arc(170,40,10,0,7);
+    cx3.fill();
+    cx3.closePath();
+    </script>
+</html>

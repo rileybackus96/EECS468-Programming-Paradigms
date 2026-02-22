@@ -1,0 +1,87 @@
+<!--EECS 468 Assignment 5-->
+<!--Pie Charts-->
+<!--Inputs: None -->
+<!--Output: Two colored pie charts with labels showing data that was provided by the lab description-->
+<!--Collaberators: None-->
+<!--Code Sources: The slides from lecture 13 were the main source of my code-->
+<!--Riley Backus-->
+<!--Creation Date: 10/11/2025-->
+
+<!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+<p>Data Set 1:</p>                                              <!--This is the label for which graph you are looking at-->
+<canvas width="200" height="200"></canvas>                      <!--This sets the size of the canvas. This the start of the source code from the slides-->
+<script>
+    const results = [                                           //This is what has all the results that contains the name, count, and color
+{name: "Very happy", count: 63, color: "lightblue"},
+{name: "Happy", count: 104, color: "lightgreen"},
+{name: "Neutral", count: 87, color: "pink"},
+{name: "Unhappy", count: 36, color: "red"},
+{name: "Very unhappy", count: 26, color: "gray"},
+{name: "No comment", count: 18, color: "silver"}
+];
+let cx = document.querySelector("canvas").getContext("2d");     //finds the canvas to change
+let total = results.reduce((sum, {count}) => sum + count, 0);   //source code
+// Start at the top
+let currentAngle = -0.5 * Math.PI;
+for (let result of results) {
+let sliceAngle = (result.count / total) * 2 * Math.PI;
+cx.beginPath();
+// center=100,100, radius=100
+// from current angle, clockwise by slice's angle
+cx.arc(100, 100, 100, currentAngle, currentAngle + sliceAngle);
+cx.lineTo(100, 100);
+cx.closePath();
+cx.fillStyle = result.color;                                    //here is when i changed a few things
+cx.fill();
+let midAngle1 = currentAngle + sliceAngle / 2;                  //set a temporary variable to obtain inbetween the current pie slice 
+let label1 = 100 + Math.cos(midAngle1) * 65;                    //This makes sure its in the right spot for a pie chart
+let label2 = 100 + Math.sin(midAngle1) * 65;
+cx.fillStyle = "black";                                         //changes font color
+cx.fillText(result.name, label1, label2);                       //puts in the name of each slice at the middle of the segment
+currentAngle += sliceAngle;
+
+}
+</script>
+
+<p>Data Set 2:</p>                                              <!--Start of data set 2-->
+<canvas id="chart2" width="200" height="200"></canvas>
+<script>
+    const results2 = [                                          //values of the new data set
+{name: "Satisfied", count: 213, color: "lightblue"},
+{name: "Neutral", count: 927, color: "lightgreen"},
+{name: "Unsatisfied", count: 463, color: "pink"},
+{name: "No comment", count: 256, color: "silver"}
+];
+let cx2 = document.getElementById("chart2").getContext("2d");  //sample code
+let total2 = results2.reduce((sum, {count}) => sum + count, 0);
+// Start at the top
+let currentAngle2 = -0.5 * Math.PI;
+for (let result of results2) {
+let sliceAngle = (result.count / total2) * 2 * Math.PI;
+cx2.beginPath();
+// center=100,100, radius=100
+// from current angle, clockwise by slice's angle
+cx2.arc(100, 100, 100, currentAngle2, currentAngle2 + sliceAngle);
+cx2.lineTo(100, 100);
+cx2.closePath();
+cx2.fillStyle = result.color;
+cx2.fill();
+let midAngle2 = currentAngle2 + sliceAngle / 2;                 //same thing as above putting in the names
+let label3 = 100 + Math.cos(midAngle2) * 65;
+let label4 = 100 + Math.sin(midAngle2) * 65;
+cx2.fillStyle = "black";
+cx2.fillText(result.name, label3, label4);
+
+currentAngle2 += sliceAngle;
+
+}
+</script>
+
+    </body>
+    </html>
+</DOCTYPE>

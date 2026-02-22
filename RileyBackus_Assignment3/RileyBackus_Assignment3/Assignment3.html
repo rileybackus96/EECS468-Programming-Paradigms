@@ -1,0 +1,148 @@
+<!--EECS 468 Assignment 3-->
+<!--Implements a class that is used to treat like an array-->
+<!--Inputs: None-->
+<!--Output: Prints 9 tests using the class functions-->
+<!--Collaberators: None-->
+<!--Code Sources: W3Schools (they helped mostly with syntax of a new language) and chatgpt for the delete function as stated in that comment-->
+<!--Riley Backus-->
+<!--Creation Date: 9/15/2025-->
+
+<DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Assignment 3</title>
+    </head>
+    <body>
+        <p id="Contents_of_group1"></p>                                                 <!--These are empty paragraphs that will be called by id to print out the tests-->
+        <p id="Contents_of_group2"></p>
+        <p id="Results_of_group1"></p>
+        <p id="Results_of_group2"></p>
+        <p id="Group1_Union"></p>
+        <p id="Group1_Intersection"></p>
+        <p id="Group1_Difference"></p>
+        <p id="Group1_delete"></p>
+        <p id="Group2_delete"></p>
+        <script>
+            class Group{                                                                //initiallizes the class group
+                constructor(){                                                          //this is kinda like the global variables and just sets given inputs to values, but we arent taking any inputs at the start
+                    this.elements = [];                                                 //has an array be a self item
+                }
+                add(value){                                                             //add function that puts a given value at the end of the group
+                    let counter = 0;                                                    //counter to count how many of the same value if in the group
+                    for(let element of this.elements){                                  //iterates over group
+                        if(element == value){                                           //check for if the value is already in the group
+                            counter++;                                                  //if so it adds to the counter
+                        }
+                    }
+                    if(counter == 0){                                                   //checks if counter remained 0 after looking at all the elements
+                        this.elements.push(value)                                       //adds it to the group
+                    }                                                                   //no else since if it isnt 0 nothing will happen
+                }
+                delete(value){
+                    this.elements = this.elements.filter(element => element !== value); //i struggled as to how to delete from the class so i used chatgpt to help solve this function since the .filter was weird to use w3 for
+                }
+                has(value){                                                             //returns a T/F if a group has a certain value
+                    if(this.elements.includes(value)){                                  //shoutout W3 schools for teaching me the .includes for a quick check 
+                        return true;                                                    //will return true
+                    }else{
+                        return false;                                                   //else will return false
+                    }
+                }
+                union(othergraph){                                                      //prints all unique values from each group
+                    let temp = new Group();                                             //this is a temp group to just add all the elements into then we will print it
+                    for(let element of this.elements){                                  //iterates over group1
+                        temp.add(element);                                              //adds every element
+                    }
+                    for(let element of othergraph.elements){                            //iterates over group2
+                        temp.add(element);                                              //adds every element, since the add is setup like a set already, we dont have to do check anything
+                    }
+                    return temp;                                                        //returns the temp group
+                }
+                intersection(othergraph){                                               //prints the values that are the same in each group
+                    let temp = new Group();                                             //same kind of temp group
+                    for(let element of this.elements){                                  //iterates over the called group
+                        if(othergraph.has(element)){                                    //uses the has function to check if the other group has the value
+                            temp.add(element);                                          //if so it adds it to temp
+                        }
+                    }
+                    return temp;                                                        //returns temp
+                }
+                difference(othergraph){                                                 //prints the elements that are unique to only this group
+                    let temp = new Group()                                              //same temp group concept
+                    for(let element of this.elements){                                  //iterates over group
+                        if(!othergraph.has(element)){                                   //check if the other group doesn't have it
+                            temp.add(element);                                          //then adds the unique values
+                        }
+                    }
+                    return temp;                                                        //returns temp
+                }
+            }
+        </script>                                                                       <!--ending this script here just to kinda box off the class function from the kinda ugly printing im doing-->
+        <script>
+            let group1 = new Group();                                                   //this is the given lines to add
+            let group2 = new Group();
+            group1.add(1);
+            group1.add(2);
+            group1.add(3);
+            group2.add(2);
+            group2.add(3);
+            group2.add(5);
+            group2.add(2);
+            
+            let one = "The Contents of group 1 are: ";                                  //sets the first thing we want to print as a string
+            for(let element of group1.elements){                                        //iterates over group 1 and then adding the elements into the string
+                one = one + ` ${element}`;
+            }
+            document.getElementById("Contents_of_group1").innerHTML = one;              //calls the id from the paragraphs way up top
+
+            let two = "The Contents of group 2 are: ";                                  //same as before
+            for(let element of group2.elements){
+                two = two + ` ${element}`;
+            }
+            document.getElementById("Contents_of_group2").innerHTML = two;
+
+            let three = `Result of Group 1.has(5): ${group1.has(5)}`;                   //prints a true or false 
+            document.getElementById("Results_of_group1").innerHTML = three;
+
+            let four = `Result of Group 2.has(3): ${group2.has(3)}`;                    //same
+            document.getElementById("Results_of_group2").innerHTML = four;
+
+            let five = `Results of Group1.union(group2): `;                                     //makes string
+            let temp = group1.union(group2)                                             //creates a temp group
+            for(let element of temp.elements){                                          //we iterate over that temp group and add the elements from it into the string like we did before
+                five = five + ` ${element}`
+            }
+            document.getElementById("Group1_Union").innerHTML = five;
+
+            let six = `Results of Group1.intersection(group2): `;                               //makes string
+            let temp2 = group1.intersection(group2)                                     //same as before but with .intersection
+            for(let element of temp2.elements){
+                six = six + ` ${element}`
+            }
+            document.getElementById("Group1_Intersection").innerHTML = six;
+
+            let seven = `Results of Group1.difference(group2): `;                               //makes string
+            let temp3 = group1.difference(group2)                                       //same as before but with .difference
+            for(let element of temp3.elements){
+                seven = seven + ` ${element}`
+            }
+            document.getElementById("Group1_Difference").innerHTML = seven;
+
+            let eight = `Results of Group1.delete(1): `;                                   //makes string
+            group1.delete(1)                                                            //deletes 1 from group1
+            for(let element of group1.elements){                                        //iterates over group1 and adds to the string like before
+                eight = eight + ` ${element}`
+            }
+            document.getElementById("Group1_delete").innerHTML = eight;
+
+            let nine = `Results of Group2.delete(1): `;                                    //makes string
+            group2.delete(1)                                                            //tries to delete 1 from group2 but it doesnt have "1" so nothing happens
+            for(let element of group2.elements){                                        //iterates over group2 and adds to the string like before
+                nine = nine + ` ${element}`
+            }
+            document.getElementById("Group2_delete").innerHTML = nine;
+
+            </script>
+    </body>
+    </html>

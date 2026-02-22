@@ -1,0 +1,94 @@
+<!--EECS 468 Assignment 2-->
+<!--Does 3 different function operations when clicking their respective buttons-->
+<!--Inputs: None-->
+<!--Output: Browser with 3 buttons, with their designated output-->
+<!--Collaberators: None-->
+<!--Code Sources: W3Schools (they helped mostly with syntax of a new language)-->
+<!--Riley Backus-->
+<!--Creation Date: 9/8/2025-->
+
+<DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Assignment 2</title>
+    </head>
+    <body>
+        <button type="button" onclick="lots_of_x()">Prints 10 x's</button>  <!--only shows the button to print out their function-->
+        <p id="x"></p>
+        <script>
+        function lots_of_x(){
+            let counter = 0;                                                //keeps track of how many times the loop should be ran
+            let xholder = "";                                               //this is each line of how many x's there should be in it
+            let output = "";                                                //this is the final output that merges each xholder line with a break
+            while(counter < 10){                                            //loops 10 times
+                xholder = xholder + "x";                                    //starts empty and adds an x for each time it runs the loop
+                counter++;                                                  //increments the counter
+                output += xholder + "<br>";                                 //this is where it merges each line of xholder to the final output
+            }
+            document.getElementById("x").innerHTML = output;                //changes the id of "x"
+        }
+        </script>
+        <button type="button" onclick="FizzBuzz()">FizzBuzz</button>        <!--shows the button of the 2nd problem-->
+        <p id="fizz"></p>
+        <script>
+            function FizzBuzz(){                                            //this one goes through 100 and prints numbers that have a modulus of 4,7,and share 4 and 7 modulus
+                let Div4 = "Divisible by 4: ";                              
+                let Div7 = "Divisible by 7: ";
+                let Div47 = "Divisible by both 4 and 7: ";
+                let output = "";                                            //final clean output of all the previous strings
+                let i = 1;                                                  //initializes at 1
+                while(i <= 100){                                            //goes till 100
+                    if(i % 4 == 0){                                         //checks for modulus
+                        Div4 = Div4 + `${i}, `;                             //adds to Div4 string
+                    }
+                    if(i % 7 == 0){                                         //checks modulus
+                        Div7 = Div7 + `${i}, `;                             //adds to Div7 string
+                    }
+                    if(i % 4 == 0 && i % 7 == 0){                           //checks modulus
+                        Div47 = Div47 + `${i}, `;                           //adds to Div47 string
+                    }
+                    i++                                                     //increments the number that will be ran through the loop
+                }
+                output = Div4 + "<br>" + Div7 + "<br>" + Div47;             //prints nice output of all the strings
+                document.getElementById("fizz").innerHTML = output;         //changes fizz id
+            }
+        </script>
+        <button type="button" onclick="printinggrids()">Prints a 8x8 and a 14x14 grid</button> <!--Button for the final part-->
+        <p id="griddy"></p>
+        <script>
+            function grids(size){                                   //this is a reusable function so i dont make the same code twice
+                let grid = "";                                      //this is the output grid
+                let toggle = 2;                                     //this is just to keep track of when to * and space when modulus for even/odd
+                for (let row = 0; row < size; row++){               //runs rows to length of the size
+                    for (let col = 0; col < size; col++){           //runs columns to length of the size
+                        if (toggle % 2 == 0){                       //checks if its even modulus, if so it does a space
+                            grid = grid + "&nbsp";
+                            toggle++;
+                        }
+                        else {
+                            grid = grid + "*";                      //if not it does a *
+                            toggle++;                               //also changes the toggle so for the next interation it changes so it does the other
+                        }
+                    }
+                    grid = grid + "<br>";                           //what this does it goes to the next line, this gets call each new row
+                }
+                return grid                                         //returns final row
+            }
+
+            function printinggrids(){                               //this is what were calling for the button
+            let output = "";                                        //all pretty finalized output variable
+            let wantedsizes = [8,14];                               //list that holds all the sizes we want graphs for
+            for (let i of wantedsizes){                             //goes through each size and makes a grid for it
+                output = output + i + "<br>";                       //prints the size of the following graph
+                output = output + grids(i) +"<br>";                 //this calls the grids function to make a grid with each size of i
+            }
+            document.getElementById("griddy").innerHTML = output;
+        }
+        </script>
+
+    </body>
+
+</html>
+
+</DOCTYPE>

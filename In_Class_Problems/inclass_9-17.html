@@ -1,0 +1,16 @@
+<!DOCTYPE html>                                                 <!--This starts an html file-->
+<html>                                                          <!--starts an html tag for the code-->
+    <svg xmlns="http://www.w3.org/2000/svg">                    <!--this is used to get access to the dialect we will us for our shape-->
+    </svg>                                                      <!--closes the svg-->
+    <canvas></canvas>                                           <!--creates a canvas tag in which we will place our shape in-->
+    <script>                                                    //starts our javascript segment
+    let cx = document.querySelector("canvas").getContext("2d"); //this selects our canvas tag and creates a variable cx in which we can manipulate
+    cx.beginPath();                                             //start path of our shape
+    cx.moveTo(30, 30);                                          //This if the start of our trapezoid
+    cx.lineTo(80, 30);                                          //move to top right corner of shape
+    cx.lineTo(90, 80);                                          //move to bottom right corner of shape
+    cx.lineTo(20, 80);                                          //move to the bottom left corner of shape
+    cx.closePath(30,30);                                     //this closes the path in which we give it our starting point which adds the last line
+    cx.stroke();                                                //this creates the shape with only the border
+</script>                                                       <!--closes our javascript code segment-->
+</html>                                                         <!--ends our html tag-->

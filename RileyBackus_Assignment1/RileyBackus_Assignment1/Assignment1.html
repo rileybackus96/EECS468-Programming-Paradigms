@@ -1,0 +1,28 @@
+<!--EECS 468 Assignment 1-->
+<!--Has 2 buttons. 1st sends an alert, 2nd changes text on the page-->
+<!--Inputs: None-->
+<!--Output: Browser with 2 buttons-->
+<!--Collaberators: None-->
+<!--Code Sources: Lecture Slides-->
+<!--Riley Backus-->
+<!--Creation Date: 8/27/2025-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Hello World!</title>         <!--Changes the name of the tab-->
+    </head>
+    <body>
+        <button onclick="alert('Hello World!');">Test 1 for Hello World!</button>       <!--This is the first button that sends an alert in the browser-->
+        
+        <p id="hello_world"></p>        <!--This is an empty paragraph that is empty that we will add things into with the 2nd button-->
+        <button type="button" onclick="changeText()">Test 2 for Hello World!</button>       <!--2nd button that calls the function that will change text-->
+        <script>        //this is responsible for changing the text
+            function changeText(){
+                var changed_text = document.getElementById("hello_world");      //changes the paragraph that has the id "hello_world"
+                changed_text.innerHTML = "Hello<br>World!";     //proves the next text we want
+            }
+        </script>
+        
+    </body>
+</html>
